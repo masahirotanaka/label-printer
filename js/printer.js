@@ -100,6 +100,7 @@ export function printerChip() {
 export function connectDialog() {
   const usbOk = UsbTransport.supported();
   const bleOk = BleTransport.supported();
+  const linuxChrome = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
   const dlg = h(
     "dialog",
     { class: "dialog" },
@@ -126,9 +127,15 @@ export function connectDialog() {
         "button",
         { class: "btn big", disabled: !bleOk, onclick: async () => { dlg.close(); await connect("ble"); } },
         mi("bluetooth"),
-        h("span", {}, "Bluetooth で接続", h("small", {}, bleOk ? "名前が L1 で始まる機器を選ぶ" : "このブラウザーは Web Bluetooth 非対応")),
+        h("span", {}, "Bluetooth で接続", h("small", {}, bleOk ? "名前が L1 で始まる機器を選ぶ" : linuxChrome ? "Chrome のフラグで有効化が必要（下記）" : "このブラウザーは Web Bluetooth 非対応")),
       ),
     ),
+    !bleOk && linuxChrome
+      ? h("p", { class: "muted small" },
+          "Linux 版 Chrome では Web Bluetooth が既定で無効です。アドレスバーに ",
+          h("code", {}, "chrome://flags/#enable-web-bluetooth"),
+          " を入力して「Enabled」にし、Chrome を再起動してください。")
+      : null,
     !usbOk && !bleOk ? h("p", { class: "warn" }, "Chrome または Edge で開いてください（iPhone/iPad は非対応）。") : null,
     h("div", { class: "dialog-actions" }, h("button", { class: "btn", onclick: () => dlg.close() }, "閉じる")),
   );

@@ -22,6 +22,11 @@ USB（WebUSB）または Bluetooth（Web Bluetooth）でプリンターに直接
 | Chrome（Android） | ○ | ○ |
 | Safari / iOS / Firefox | × | × |
 
+## Linux で Bluetooth を使う設定
+
+Linux 版の Chrome / Edge では Web Bluetooth が既定で無効です。
+`chrome://flags/#enable-web-bluetooth` を **Enabled** にしてブラウザーを再起動してください。
+
 ## Linux で USB を使う設定
 
 カーネルの `usblp` ドライバーがプリンターを掴むため、そのままではブラウザーから使えません。
